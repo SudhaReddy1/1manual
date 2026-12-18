@@ -1,0 +1,53 @@
+SEED MANUAL STUDIO - PUT IT ONLINE (works from a phone)
+
+You need exactly these 5 files in the TOP LEVEL of your GitHub repository (not inside a folder, and not as a zip):
+    app.py
+    seed_manual_generator.py
+    studio_storage.py
+    studio_config.py
+    requirements.txt
+GitHub cannot open a .zip. If you only have the zip, extract it first (phone: Files app > tap the zip > Extract).
+
+STEP 1 - NEW GEMINI KEY (your old one was shown in a chat, so replace it)
+    aistudio.google.com/apikey > create a new key. Delete the old one.
+    Never type the key into any file you upload to GitHub.
+
+STEP 2 - GITHUB
+    1. github.com > "+" > New repository. Name: seed-manual-studio. Choose PRIVATE. Create.
+    2. "Add file" > "Upload files" > choose the 5 files above > "Commit changes".
+    3. Open the repository page and check that you can see app.py in the list, directly.
+
+STEP 3 - STREAMLIT CLOUD
+    1. share.streamlit.io > sign in with GitHub > "Create app".
+    2. If asked, allow access to your private repository.
+    3. Repository: yourname/seed-manual-studio     Branch: main
+       Main file path: app.py        (exactly this, lowercase)
+    4. Open "Advanced settings".  Python version: 3.12.
+       In the "Secrets" box paste these lines, with your own values:
+
+           GEMINI_API_KEY = "paste-your-NEW-key-here"
+           APP_PASSWORD = "choose-a-password"
+
+       Optional (otherwise the defaults in studio_config.py are used):
+           GEMINI_MODEL = "gemini-3.1-flash-lite"
+           GEMINI_MODEL_FALLBACKS = ["gemini-3.5-flash-lite", "gemma-4-31b-it"]
+    5. Deploy. The first start takes a few minutes.
+
+STEP 4 - KEEP IT PRIVATE
+    App menu > Settings > Sharing: allow only your own email if you can.
+    The password above is a second lock. Anyone who has the link could otherwise use your Gemini quota.
+
+IMPORTANT - YOUR WORK IS NOT SAVED PERMANENTLY ONLINE
+    Files saved on the server disappear when the app restarts or goes to sleep (after a few days without use).
+    At the END of every session: sidebar > "Download project file now". Keep that file.
+    Next time: sidebar > "Restore from a saved project file" and choose it.
+    Your original PDFs are inside the project file, so you do not need to upload them again.
+
+PHONE TIPS
+    - Keep the screen on while it generates. If the phone sleeps the connection can drop.
+      Finished practicals are saved, so just press Generate again: finished ones are skipped.
+    - Generate 3 to 5 practicals at a time rather than all 32.
+
+IF YOU SEE "This file does not exist"
+    The Main file path does not match. Open the repository and check app.py is listed at the top level.
+    If it is inside a folder, write the folder name in the path, e.g.  seed-manual-studio/app.py
