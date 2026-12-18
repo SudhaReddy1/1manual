@@ -1,6 +1,0 @@
-streamlit>=1.40
-requests
-python-dotenv
-pypdf
-python-docx
-pandas
